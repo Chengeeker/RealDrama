@@ -234,7 +234,6 @@ fun DiscoverScreen(compact: Boolean, onSelectionChanged: (Boolean) -> Unit, body
             }
         }
         CatalogCategoryBar(categories, category, taxonomy, format, { category = it }, { format = it }, trailing = { if (groupSources.any { it.id == "huangdou" }) IconAction("workspace_premium_rounded", if (repo.store.bool("hideVip", true)) "VIP：隐藏" else "VIP：显示") { action { repo.store.set("hideVip", !repo.store.bool("hideVip", true)) } } })
-        if (!selection && !frosted) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .55f))
     }
     val body: @Composable (Dp) -> Unit = { headerInset -> Column(Modifier.fillMaxSize()) {
         if (category == "app:recommendations") Text("公开推荐 · 已加载 ${rows.size} 部", Modifier.padding(start = 16.dp, bottom = 12.dp), style = MaterialTheme.typography.bodySmall)
@@ -293,7 +292,6 @@ fun DiscoverScreen(compact: Boolean, onSelectionChanged: (Boolean) -> Unit, body
                             textStyle = MaterialTheme.typography.bodyLarge, colors = legacyTextFieldColors())
                         TextButton(hapticClick { submit(query) }, enabled = query.isNotBlank()) { Text("搜索") }
                     }
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .45f))
                     when {
                         query.isBlank() && submitted.isBlank() -> {
                             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
@@ -737,7 +735,6 @@ fun FeedScreen(active: Boolean, full: Boolean, clean: Boolean, onClean: (Boolean
                     IconAction("fullscreen_rounded", "全屏播放") { setFullscreen(true) }
                     if (canChooseEpisodes) IconAction("grid_view_rounded", controls?.let { "选集 · 第 ${it.episode} 集" } ?: "选集", controls != null) { controls?.episodes?.invoke() }
                 }
-                HorizontalDivider(Modifier.align(Alignment.BottomCenter), thickness = .5.dp, color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = .24f))
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth().then(if (commentsProgress != null && !full) Modifier.graphicsLayer {

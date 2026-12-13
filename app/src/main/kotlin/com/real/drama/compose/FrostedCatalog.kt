@@ -7,12 +7,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
@@ -51,7 +49,6 @@ internal fun FrostedCatalog(
                 awaitPointerEventScope { while (true) awaitPointerEvent() }
             }) {
                 Column(Modifier.fillMaxWidth(), content = header)
-                if (frosted) HorizontalDivider(Modifier.align(Alignment.BottomCenter), thickness = .5.dp, color = colors.outlineVariant.copy(alpha = .24f))
             }
         }.single().measure(constraints.copy(minHeight = 0)) else null
         if (bar != null) measuredHeader.intValue = bar.height

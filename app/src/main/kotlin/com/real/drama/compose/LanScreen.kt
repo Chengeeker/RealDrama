@@ -46,7 +46,7 @@ fun LanScreen(back: () -> Unit) {
             SettingRow(link.connection?.peer?.text("name") ?: link.message, link.connection?.let { "对方用户 · ${it.user}" } ?: "仅发现一台设备时自动连接，多台时由发起端选择", "devices_rounded", trailing = {
                 if (link.connection != null) Box {
                     IconAction("more_vert_rounded", "设备操作", !busy) { connectionMenu = true }
-                    DropdownMenu(connectionMenu, { connectionMenu = false }) {
+                    ActionDropdownMenu(connectionMenu, { connectionMenu = false }) {
                         DropdownMenuItem(text = { Text("断开连接") }, onClick = hapticClick { connectionMenu = false; perform { link.disconnect() } })
                         DropdownMenuItem(text = { Text("忘记配对") }, onClick = hapticClick { connectionMenu = false; perform { link.disconnect(true) } })
                     }
@@ -325,7 +325,7 @@ fun LanDevicesDialog(onDismiss: () -> Unit, onConnected: () -> Unit) {
                         SettingRow(peer.text("name"), status, icon, enabled = !busy, onClick = { connect(peer) }, trailing = {
                             Box {
                                 IconAction("more_vert_rounded", "设备操作", !busy) { menu = true }
-                                DropdownMenu(menu, { menu = false }) {
+                                ActionDropdownMenu(menu, { menu = false }) {
                                     DropdownMenuItem(text = { Text("忘记配对") }, onClick = hapticClick { menu = false; perform { link.forget(peer) } })
                                 }
                             }

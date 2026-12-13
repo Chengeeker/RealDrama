@@ -49,6 +49,19 @@ fun PersonalizationSettings() {
         appearanceSeeds.toMutableList().apply { this[0] = 0xFFFF664F },
         appearanceNames.toMutableList().apply { this[0] = "珊瑚红"; this[7] = "石板灰" })
     Spacer(Modifier.height(16.dp))
+    if (!televisionMode()) {
+        AppearanceSection("操作菜单") {
+            val enabled = repo.store.bool("liquidActionMenus", true)
+            SwitchRow("使用液态玻璃效果", enabled) { action { repo.store.set("liquidActionMenus", it) } }
+            if (enabled) {
+                val option = if (repo.store.bool("clearActionMenus")) "clear" else "classic"
+                SettingsDropdown(option, listOf("classic" to "经典玻璃", "clear" to "通透磨砂"), label = "液态玻璃样式") {
+                    action { repo.store.set("clearActionMenus", it == "clear") }
+                }
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+    }
     AppearanceSection("交互与排版") {
         SwitchRow("震动反馈", repo.store.bool("hapticFeedback", true, true)) { save("hapticFeedback", it) }
     }

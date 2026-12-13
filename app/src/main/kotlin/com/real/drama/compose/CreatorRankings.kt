@@ -127,7 +127,7 @@ fun RankingsScreen(back: () -> Unit, initialGroup: String = "") {
     val groups = boards.groupBy { repo.source(it.text("source"))?.catalogGroup ?: it.text("source") }
     val name = repo.source(source.orEmpty())?.catalogName.orEmpty()
     Page(if (name.isEmpty()) "榜单" else "${name}榜单", back, actions = {
-        if (groups.size > 1) Box { IconAction("expand_more_rounded", "切换榜单站源") { groupMenu = true }; DropdownMenu(groupMenu, { groupMenu = false }) { groups.values.forEach { entries -> DropdownMenuItem(text = { Text(repo.source(entries.first().text("source"))?.catalogName.orEmpty()) }, onClick = hapticClick { selected = entries.first(); groupMenu = false }) } } }
+        if (groups.size > 1) Box { IconAction("expand_more_rounded", "切换榜单站源") { groupMenu = true }; ActionDropdownMenu(groupMenu, { groupMenu = false }) { groups.values.forEach { entries -> DropdownMenuItem(text = { Text(repo.source(entries.first().text("source"))?.catalogName.orEmpty()) }, onClick = hapticClick { selected = entries.first(); groupMenu = false }) } } }
         IconAction("refresh_rounded", "更新榜单") { if (!loading) { if (selected == null) initialize() else load(force = true) } }
     }) { padding -> Column(Modifier.fillMaxSize().padding(padding)) {
         if (group != null) LazyRow(Modifier.height(50.dp), contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) { items(boards.filter { (repo.source(it.text("source"))?.catalogGroup ?: it.text("source")) == group }) { board -> LegacyChip(selected?.text("id") == board.text("id"), { selected = board }, label = { Text(board.text("name")) }) } }

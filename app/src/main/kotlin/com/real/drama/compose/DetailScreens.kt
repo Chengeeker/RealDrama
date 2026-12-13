@@ -191,7 +191,7 @@ private fun EpisodeGroupPicker(episodes: List<Episode>, page: Int, pageCount: In
             )
             Glyph("arrow_drop_down", size = 20)
         }
-        DropdownMenu(expanded, { expanded = false }) {
+        ActionDropdownMenu(expanded, { expanded = false }) {
             (0 until pageCount).forEach { index ->
                 DropdownMenuItem(
                     text = { Text("第 ${episodes[index * 50].number}–${episodes[minOf(index * 50 + 49, episodes.lastIndex)].number} 集") },
@@ -232,7 +232,7 @@ fun FollowButton(drama: Drama, compact: Boolean = true) {
             Text(if (series) followLabels[repo.store.json("followStates").optJSONObject(drama.id)?.text("status")] ?: "加入追剧" else if (saved) "已收藏" else "加入收藏")
             if (series) Glyph("expand_more_rounded", size = 16)
         }
-        DropdownMenu(menu, { menu = false }) { followLabels.forEach { (status, label) -> DropdownMenuItem(text = { Text(label) }, onClick = hapticClick { menu = false; action { repo.store.followStatus(drama, status) } }) }; if (saved) DropdownMenuItem(text = { Text("取消追剧") }, onClick = hapticClick { menu = false; action { repo.store.favorite(drama) } }) }
+        ActionDropdownMenu(menu, { menu = false }) { followLabels.forEach { (status, label) -> DropdownMenuItem(text = { Text(label) }, onClick = hapticClick { menu = false; action { repo.store.followStatus(drama, status) } }) }; if (saved) DropdownMenuItem(text = { Text("取消追剧") }, onClick = hapticClick { menu = false; action { repo.store.favorite(drama) } }) }
     }
 }
 

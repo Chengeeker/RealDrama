@@ -421,7 +421,7 @@ fun DiscoverScreen(compact: Boolean, onSelectionChanged: (Boolean) -> Unit, body
     }
     if (sortMenu) {
         var draft by remember { mutableStateOf(catalogView.copy()) }
-        ModalBottomSheet(scrimColor = androidx.compose.ui.graphics.Color.Black.copy(alpha = .54f), onDismissRequest = { sortMenu = false }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+        ActionSortSheet({ sortMenu = false }) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 20.dp)) {
                 Text("排序与筛选", style = MaterialTheme.typography.titleMedium); Spacer(Modifier.height(16.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) { catalogSortLabels.forEach { (id, name) -> LegacyChip(draft.text("sort", "source") == id, { draft = draft.copy().put("sort", id) }, label = { Text(name) }) } }

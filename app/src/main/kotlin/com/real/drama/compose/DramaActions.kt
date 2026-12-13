@@ -27,9 +27,11 @@ fun DramaActionsDialog(drama: Drama, history: Boolean = false, onSelect: (() -> 
             if (selected) Glyph("check_rounded", size = 20)
         }
     }
+    val shape = RoundedCornerShape(28.dp)
+    val glass = actionMenuGlass(shape)
     Dialog(onDismissRequest = dismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         FlutterDialogDim()
-    Surface(Modifier.padding(horizontal = 40.dp, vertical = 24.dp).widthIn(min = 280.dp, max = 560.dp).width(IntrinsicSize.Min), shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) { Column {
+    Surface(Modifier.padding(horizontal = 40.dp, vertical = 24.dp).widthIn(min = 280.dp, max = 560.dp).width(IntrinsicSize.Min), shape = shape, color = if (glass == null) MaterialTheme.colorScheme.surfaceContainerHigh else androidx.compose.ui.graphics.Color.Transparent, contentColor = MaterialTheme.colorScheme.onSurface) { Column(glass ?: Modifier) {
         Text(drama.title, Modifier.padding(start = 24.dp, top = 24.dp, end = 24.dp), style = MaterialTheme.typography.headlineSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(top = 12.dp, bottom = 16.dp)) {
         if (repo.store.watch(drama) != null) option("继续观看", "play_arrow_rounded") { dismiss(); nav(Route("playback", drama)) }

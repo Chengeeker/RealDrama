@@ -2,7 +2,7 @@ name: Build Android
 
 on:
   push:
-    branches: [main, codex/preview-lucent-headers]
+    branches: [main, codex/preview-lucent-headers, codex/preview-lucent-menus]
   pull_request:
   workflow_dispatch:
 

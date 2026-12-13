@@ -278,7 +278,7 @@ fun SubscriptionsScreen(back: () -> Unit) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text("${item.name} · ${item.version}", Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
                         Box { IconAction("more_vert_rounded", "${item.name}更多操作", !busy) { menu = true }
-                            DropdownMenu(menu, { menu = false }) {
+                            ActionDropdownMenu(menu, { menu = false }) {
                                 if (!item.origin.startsWith("local:")) DropdownMenuItem(text = { Text("复制订阅链接") }, onClick = hapticClick { menu = false; context.getSystemService(android.content.ClipboardManager::class.java).setPrimaryClip(android.content.ClipData.newPlainText("订阅链接", repo.subscriptions.independentLink(item.id))) })
                                 val previous = repo.subscriptions.previousVersion(item.id)
                                 if (previous.isNotEmpty()) DropdownMenuItem(text = { Text("回退到 $previous") }, onClick = hapticClick { menu = false; action { busy = true; try { repo.subscriptions.rollback(item.id) } finally { busy = false } } })
@@ -548,7 +548,7 @@ private fun SourceMaintenanceCard(
                 if (busy) TextButton(hapticClick { healthExpanded = false; repo.maintenance.stop(source.id) }) { Text("停止") }
                 if (source.id != "douyin") Box {
                     IconAction("more_vert_rounded", "${source.name}更多操作", enabled) { menu = true }
-                    DropdownMenu(menu, { menu = false }) {
+                    ActionDropdownMenu(menu, { menu = false }) {
                         val operations = linkedMapOf("more" to "继续加载一页")
                         if (source.group != "douyin") {
                             operations["allPages"] = "加载后续所有页"

@@ -992,7 +992,7 @@ class VisualAuditTest {
         }
     }
 
-    @Test fun feedShowsOneLoadingRingAndPreparesNextBeforeFirstFrame() {
+    @Test fun feedTimesOutAfterResolveAndDefersPreloadingUntilFirstFrame() {
         val repo = (RuntimeEnvironment.getApplication() as DramaApplication).repository
         val items = (1..2).map { Drama(obj("id" to "hongguo:warm-next-$it", "source" to "hongguo", "title" to "预热 $it")) }
         val ordered = runBlocking {
@@ -1024,13 +1024,20 @@ class VisualAuditTest {
             org.junit.Assert.assertEquals(1, compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("加载中")).fetchSemanticsNodes().size)
             compose.mainClock.autoAdvance = false
             compose.mainClock.advanceTimeBy(12_300)
-            compose.onNodeWithText("本条视频加载超时").assertExists()
+            compose.onNodeWithText("正在准备播放").assertExists()
+            compose.onNodeWithText("重试播放").assertDoesNotExist()
+            releaseCurrent.countDown()
+            compose.mainClock.autoAdvance = true
+            compose.waitUntil(8000) {
+                compose.onAllNodesWithText("正在准备播放").fetchSemanticsNodes().isEmpty()
+            }
+            compose.mainClock.autoAdvance = false
+            compose.mainClock.advanceTimeBy(12_300)
+            compose.onNodeWithText("本条视频准备超时，可重试或刷新播放地址").assertExists()
             compose.onNodeWithText("重试播放").assertExists()
             compose.onNodeWithContentDescription("加载中").assertDoesNotExist()
-            compose.mainClock.autoAdvance = true
-            releaseCurrent.countDown()
-            compose.waitUntil(8000) { ordered.last().id in entered }
-            org.junit.Assert.assertTrue(AuditNativeBridge.feedWarmups.get() <= 1)
+            org.junit.Assert.assertEquals(listOf(ordered.first().id), entered.toList())
+            org.junit.Assert.assertEquals(0, AuditNativeBridge.feedWarmups.get())
         } finally {
             compose.mainClock.autoAdvance = true
             releaseCurrent.countDown()
@@ -1397,11 +1404,12 @@ class VisualAuditTest {
                 }
             }
             if (name == "playerLongEpisodes") {
-                compose.onNodeWithText("共72集").assertExists()
+                compose.onNodeWithText(if (profile == "landscape") "共72集" else "选集 · 共 72 集").assertExists()
                 compose.onNodeWithText("第 51–72 集").assertExists()
                 compose.onNodeWithContentDescription("上一组选集").performClick()
                 compose.onNodeWithText("第 1–50 集").assertExists()
-                compose.onNodeWithContentDescription("定位当前集").performClick()
+                if (profile == "landscape") compose.onNodeWithContentDescription("定位当前集").performClick()
+                else compose.onNodeWithText("定位当前").performClick()
                 compose.onNodeWithText("第 51–72 集").assertExists()
             }
             if (name == "playerEndEpisodes") {

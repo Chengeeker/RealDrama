@@ -45,6 +45,16 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       - run: bash ./gradlew :app:assembleRelease :app:testDebugUnitTest -PuiAudit
+      - name: Report failed assertion details
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from xml.etree import ElementTree
+          for report in Path("app/build/test-results").rglob("TEST-*.xml"):
+              for failure in ElementTree.parse(report).iter("failure"):
+                  print(failure.get("message", "")[:360])
+          PY
       - name: Stage unsigned ARM64 build
         if: github.event_name == 'push' && github.ref == 'refs/heads/codex/preview-lucent-headers'
         working-directory: app/build/outputs/apk/release

@@ -1032,11 +1032,18 @@ class VisualAuditTest {
                 compose.onAllNodesWithText("正在准备播放").fetchSemanticsNodes().isEmpty()
             }
             compose.mainClock.autoAdvance = false
-            compose.mainClock.advanceTimeBy(12_300)
-            compose.onNodeWithText("本条视频准备超时，可重试或刷新播放地址").assertExists()
-            compose.onNodeWithText("重试播放").assertExists()
-            compose.onNodeWithContentDescription("加载中").assertDoesNotExist()
+            compose.mainClock.advanceTimeBy(10_000)
+            compose.onNodeWithContentDescription("加载中").assertExists()
             org.junit.Assert.assertEquals(listOf(ordered.first().id), entered.toList())
+            org.junit.Assert.assertEquals(0, AuditNativeBridge.feedWarmups.get())
+            compose.mainClock.advanceTimeBy(2_300)
+            compose.mainClock.autoAdvance = true
+            compose.waitUntil(8000) {
+                ordered.last().id in entered &&
+                    repo.store.json("unavailableFeedDramas").has("hongguo:" + ordered.first().id)
+            }
+            compose.onNodeWithText("重试播放").assertDoesNotExist()
+            org.junit.Assert.assertEquals(ordered.map { it.id }, entered.toList())
             org.junit.Assert.assertEquals(0, AuditNativeBridge.feedWarmups.get())
         } finally {
             compose.mainClock.autoAdvance = true

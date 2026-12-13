@@ -895,7 +895,7 @@ class VisualAuditTest {
                     onHold = {
                         events.add("boost")
                         val restore: () -> Unit = { events.add("normal") }
-                        restore
+                        Pair({ _: androidx.compose.ui.geometry.Offset -> }, restore)
                     },
                     onTap = { events.add("toggle"); true },
                     onDoubleTap = { events.add("like") },
@@ -918,7 +918,7 @@ class VisualAuditTest {
                         onHold = {
                             events.add("boost")
                             val restore: () -> Unit = { events.add("normal") }
-                            restore
+                            Pair({ _: androidx.compose.ui.geometry.Offset -> }, restore)
                         },
                         onTap = { true },
                         onDoubleTap = {},

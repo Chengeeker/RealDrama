@@ -1473,7 +1473,22 @@ class VisualAuditTest {
                         canvas.drawColor(android.graphics.Color.argb((255 * window.attributes.dimAmount).toInt(), 0, 0, 0))
                     }
                     canvas.translate((view.width - decor.width) / 2f, (view.height - decor.height) / 2f)
-                    decor.draw(canvas)
+                    val node = android.graphics.RenderNode("menu-audit")
+                    node.setPosition(0, 0, decor.width, decor.height)
+                    try {
+                        decor.draw(node.beginRecording())
+                        node.endRecording()
+                        val hardware = android.graphics.HardwareRenderer::class.java.getDeclaredMethod(
+                            "createHardwareBitmap", android.graphics.RenderNode::class.java,
+                            Int::class.javaPrimitiveType, Int::class.javaPrimitiveType,
+                        ).invoke(null, node, decor.width, decor.height) as Bitmap
+                        val pixels = hardware.copy(Bitmap.Config.ARGB_8888, false)
+                        hardware.recycle()
+                        canvas.drawBitmap(pixels, 0f, 0f, null)
+                        pixels.recycle()
+                    } finally {
+                        node.discardDisplayList()
+                    }
                 }
                 File(output, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 bitmap.recycle()

@@ -29,7 +29,7 @@ internal fun rememberActionMenuSnapshot(active: Boolean): ActionMenuSnapshot? {
     val activity = generateSequence(LocalContext.current) { (it as? ContextWrapper)?.baseContext }
         .filterIsInstance<Activity>().firstOrNull() ?: return null
     val window = activity.window
-    if (!view.isAttachedToWindow || view.width == 0 || view.height == 0 ||
+    if (!view.isAttachedToWindow || !view.isHardwareAccelerated || view.width == 0 || view.height == 0 ||
         window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE != 0) return null
     val targetSize = IntSize(view.width, view.height)
     val layer = rememberGraphicsLayer()

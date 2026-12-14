@@ -340,14 +340,15 @@ class LocalStore(private val context: Context) {
         }
     }
     companion object {
-        val libraryKeys = setOf("history", "favorites", "followStates", "followedCreators", "seriesCandidates", "mediaHistory", "source", "hiddenSources", "knownSources", "sourceFamilySelections", "hideVip", "playback", "downloadPreferences", "catalogView", "recentSearches", "feedNotInterested", "unavailableFeedDramas", "homeFeedPreferences", "feedRecommendation", "lanRecords", "lanSettings", "lanReceipts")
+        private val menuGlassKeys = setOf("liquidActionMenus", "clearActionMenus")
+        val libraryKeys = menuGlassKeys + setOf("history", "favorites", "followStates", "followedCreators", "seriesCandidates", "mediaHistory", "source", "hiddenSources", "knownSources", "sourceFamilySelections", "hideVip", "playback", "downloadPreferences", "catalogView", "recentSearches", "feedNotInterested", "unavailableFeedDramas", "homeFeedPreferences", "feedRecommendation", "lanRecords", "lanSettings", "lanReceipts")
         val globalKeys = setOf("profiles", "activeProfile", "displayMode", "themeMode", "dynamicColor", "themeSeed", "fontWeightAdjustment", FONT_SIZE_PERCENT, "navigationStyle", "hapticFeedback", "startupDestination", "autoExport", "exportPosters", "sourceGateEnabled", "sourceGateOff", "sourceGateSalt", "sourceGateHash", "forceLogin")
         fun validate(values: JSONObject) {
             if (values.has(FONT_SIZE_PERCENT)) {
                 val percent = values.text(FONT_SIZE_PERCENT).toIntOrNull()
                 require(percent != null && percent in 85..150 && percent % 5 == 0) { "字体大小无效" }
             }
-            val booleanKeys = setOf("hideVip", "autoExport", "exportPosters", "sourceGateEnabled", "sourceGateOff", "forceLogin", "dynamicColor", "hapticFeedback")
+            val booleanKeys = menuGlassKeys + setOf("hideVip", "autoExport", "exportPosters", "sourceGateEnabled", "sourceGateOff", "forceLogin", "dynamicColor", "hapticFeedback")
             values.keys().forEach { key ->
                 val name = key.substringAfterLast('.')
                 require(key in globalKeys || key in libraryKeys || key.matches(Regex("profile\\.[a-zA-Z0-9_-]{1,64}\\..+")) && name in libraryKeys) { "本地配置字段无效" }

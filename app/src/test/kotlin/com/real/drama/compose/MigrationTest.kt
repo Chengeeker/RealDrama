@@ -6,6 +6,27 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class MigrationTest {
+    @Test fun menuGlassFlagsRemainOptionalBooleanProfileSettings() {
+        val user = obj("id" to "default", "name" to "Test", "admin" to true, "sources" to JSONArray())
+        val library = JSONObject()
+        val data = obj("schema" to 1, "app" to "zhenguojian", "profiles" to JSONArray().put(user),
+            "libraries" to obj("default" to library))
+        fun restored() = LocalStore.decodeBackup(data.toString().toByteArray())
+        val legacy = restored()
+        assertFalse(legacy.has("liquidActionMenus"))
+        assertFalse(legacy.has("clearActionMenus"))
+        for (key in listOf("liquidActionMenus", "clearActionMenus")) {
+            for (enabled in listOf(false, true)) {
+                library.put(key, enabled)
+                assertEquals(enabled, restored().getBoolean(key))
+                LocalStore.validate(JSONObject(legacy.toString()).put("profile.guest.$key", enabled))
+            }
+            library.put(key, "true")
+            assertThrows(IllegalArgumentException::class.java) { restored() }
+            library.remove(key)
+        }
+    }
+
     @Test fun nativeFailurePreservesOnlySafeDiagnostics() {
         val fields = NativeFailure("source_http", "private message", obj("httpStatus" to 403, "exceptionType" to "TypeError", "scriptLine" to 25, "url" to "https://private.test/?token=secret")).diagnosticFields()
         assertEquals(403, fields.getInt("httpStatus"))

@@ -143,7 +143,7 @@ fun RankingsScreen(back: () -> Unit, initialGroup: String = "") {
                 }
             }
         } else StatusPanel(if (error == null) "暂无榜单内容" else "榜单暂时无法加载", error ?: "当前站源暂无可显示的榜单。", onRetry = { if (selected == null) initialize() else load(force = true) }) }
-        else LazyColumn(state = list, contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 24.dp)) {
+        else LazyColumn(Modifier.smoothFeedTail(list), state = list, contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 24.dp)) {
             items(rows.filter { repo.store.allowed(it.drama.source) && !(it.drama.source == "huangdou" && repo.store.bool("hideVip") && it.drama.json.optBoolean("vip")) }, key = { it.drama.id }) { row ->
                 Card(onClick = hapticClick { nav(Route("detail", row.drama)) }, modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
                     Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {

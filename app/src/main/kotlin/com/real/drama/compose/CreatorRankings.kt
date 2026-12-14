@@ -94,7 +94,7 @@ fun rankingEntries(value: JSONObject, source: String): List<RankingEntry> = valu
 
 @Composable
 fun RankingsScreen(back: () -> Unit, initialGroup: String = "") {
-    val repo = LocalRepository.current; val nav = LocalNavigate.current; val scope = rememberCoroutineScope(); val list = rememberLazyListState()
+    val repo = LocalRepository.current; val nav = LocalNavigate.current; val scope = rememberCoroutineScope(); val list = rememberLucentListState()
     var boards by remember { mutableStateOf(emptyList<JSONObject>()) }; var selected by remember { mutableStateOf<JSONObject?>(null) }
     var rows by remember { mutableStateOf(emptyList<RankingEntry>()) }; var error by remember { mutableStateOf<String?>(null) }; var updated by remember { mutableStateOf("") }
     var loading by remember { mutableStateOf(false) }; var more by remember { mutableStateOf(false) }; var page by remember { mutableIntStateOf(0) }; var failedMore by remember { mutableStateOf(false) }

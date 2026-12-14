@@ -274,7 +274,7 @@ fun CommentsContent(drama: Drama, onTotal: (Int?) -> Unit = {}) {
         onTotal(result.optInt("total").takeIf { result.has("total") })
     } catch (cancel: CancellationException) { throw cancel } catch (e: Exception) { error = e.message } finally { busy = false } }
     LaunchedEffect(drama.id, refresh) { load() }
-    LazyColumn(Modifier.fillMaxWidth().heightIn(min = 120.dp), contentPadding = PaddingValues(horizontal = 20.dp)) {
+    LazyColumn(Modifier.fillMaxWidth().heightIn(min = 120.dp), state = rememberLucentListState(), contentPadding = PaddingValues(horizontal = 20.dp)) {
         items(rows, key = { it.text("id") }) { row -> Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (row.text("avatar").isEmpty()) Box(Modifier.size(36.dp).background(MaterialTheme.colorScheme.surfaceContainerHigh, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) { Glyph("person_rounded", size = 20, color = MaterialTheme.colorScheme.onSurfaceVariant) }

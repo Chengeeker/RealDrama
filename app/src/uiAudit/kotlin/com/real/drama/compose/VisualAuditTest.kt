@@ -530,7 +530,7 @@ class VisualAuditTest {
                 "local:audit", "audit", ByteArray(0),
             ))
             repo.saveCatalog("hongguo", "", Catalog(
-                listOf(Drama(obj("id" to "hongguo:cached", "source" to "hongguo", "title" to "下拉前的剧集"))), false, 1,
+                listOf(Drama(obj("id" to "hongguo:cached", "source" to "hongguo", "title" to "下拉前的剧集"))), true, 1,
             ))
         }
         AuditNativeBridge.catalogRequests.set(0)

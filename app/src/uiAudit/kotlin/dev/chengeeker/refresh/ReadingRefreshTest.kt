@@ -100,11 +100,14 @@ class ReadingRefreshTest {
 
     @Test fun compactImmediateResultIsScopedToItsPageAndDoesNotReplaceTheList() {
         var requests = 0
-        var pageKey by mutableIntStateOf(0)
+        val pageKey = mutableStateOf("one")
+        var composed = ""
         var mounts = 0
         ui.setContent {
             MaterialTheme {
-                ReadingRefresh(false, { requests++ }, Modifier.fillMaxSize(), compact = true, resetKey = pageKey) {
+                val page = pageKey.value
+                SideEffect { composed = page }
+                ReadingRefresh(false, { requests++ }, Modifier.fillMaxSize(), compact = true, resetKey = page) {
                     DisposableEffect(Unit) { mounts++; onDispose {} }
                     LazyColumn(Modifier.fillMaxSize().testTag("feed")) {
                         item { Text("First", Modifier.height(120.dp)) }
@@ -120,8 +123,9 @@ class ReadingRefreshTest {
         assertEquals(start + 52, top(), 2f)
         ui.onNodeWithText("刷新成功").assertIsDisplayed()
         ui.onNodeWithText("最后更新于", substring = true).assertDoesNotExist()
-        ui.runOnIdle { pageKey++ }
+        ui.runOnIdle { androidx.compose.runtime.snapshots.Snapshot.withMutableSnapshot { pageKey.value = "two" } }
         ui.mainClock.advanceTimeBy(240)
+        assertEquals("two", composed)
         ui.onNodeWithText("刷新成功").assertDoesNotExist()
         assertEquals(start, top(), 1f)
         assertEquals(1, mounts)

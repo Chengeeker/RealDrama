@@ -78,7 +78,7 @@ fun DramaGrid(items: List<Drama>, modifier: Modifier = Modifier, more: Boolean =
             if (loading) item(span = { GridItemSpan(maxLineSpan) }) { Box(Modifier.fillMaxWidth().padding(16.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator(Modifier.size(24.dp)) } }
             else if (!more && endLabel.isNotEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { Text(endLabel, Modifier.fillMaxWidth(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
         }
-        val nearEnd by remember(grid, items.size) { derivedStateOf { grid.isScrollInProgress && (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1) >= items.size - 6 } }
+        val nearEnd by remember(grid, items.size) { derivedStateOf { grid.isScrollInProgress && grid.lastScrolledForward && (grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1) >= items.size - 6 } }
         LaunchedEffect(nearEnd, more, loading, items.size) { if (nearEnd && more && !loading) onMore() }
     }
 }
@@ -243,7 +243,7 @@ fun DiscoverScreen(compact: Boolean, onSelectionChanged: (Boolean) -> Unit, body
             modifier = Modifier.weight(1f).fillMaxWidth(),
             topInset = headerInset,
             failed = error != null,
-            enabled = active && !search && !loading && rows.isNotEmpty(),
+            enabled = active && !search && !selection && !loading && rows.isNotEmpty(),
             resetKey = listOf(source?.id, category, format, submitted, catalogView.optBoolean("allSources"), active, search),
         ) {
             if (rows.isEmpty()) {

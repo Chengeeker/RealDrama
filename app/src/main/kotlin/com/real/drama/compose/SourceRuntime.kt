@@ -55,6 +55,14 @@ class SourceRuntime(private val context: Context, val subscriptions: Subscriptio
                     "payload" to payload.copy().put("source", source), "state" to (states[key] ?: JSONObject()))
                 try {
                     withTimeout(if (packageValue.group == "douyin") 120000 else 30000) {
+                        if (source == "hongguo" && packageValue.document.optBoolean("hongguoGuest") &&
+                            action in setOf("detail", "metadata", "resolve")) {
+                            val result = NativeBridge.call(read.copy().put("action", "subscriptionHongguo")
+                                .put("command", action).put("subscription", request.getJSONObject("payload")))
+                            ensureActive()
+                            authorize(packageValue, epoch, configure)
+                            if (!result.optBoolean("fallback")) return@withTimeout result
+                        }
                         repeat(16) {
                             ensureActive(); authorize(packageValue, epoch, configure)
                             val data = NativeBridge.call(request, true)

@@ -153,6 +153,7 @@ type nativePlan struct {
 }
 
 type nativeEngine struct {
+	hongguoGuest     hongguoGuest
 	lanMu            sync.Mutex
 	lan              *nativeLANServer
 	settingsMu       sync.Mutex
@@ -374,7 +375,7 @@ func nativeDispatch(input nativeInput) (any, error) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), duration)
 	defer cancel()
-	if input.Action == "subscriptionHttp" || input.Action == "subscriptionPrefetch" || input.Action == "preload" || input.Action == "prepareHandoff" || input.Session != "" && (input.Action == "catalog" || input.Action == "categories" || input.Action == "suggestions" || input.Action == "recommendations" || input.Action == "metadata" || input.Action == "bilibiliComments") {
+	if input.Action == "subscriptionHttp" || input.Action == "subscriptionHongguo" || input.Action == "subscriptionPrefetch" || input.Action == "preload" || input.Action == "prepareHandoff" || input.Session != "" && (input.Action == "catalog" || input.Action == "categories" || input.Action == "suggestions" || input.Action == "recommendations" || input.Action == "metadata" || input.Action == "bilibiliComments") {
 		work, finish, err := engine.beginRead(ctx, input)
 		if err != nil {
 			return nil, err
@@ -391,6 +392,8 @@ func nativeDispatch(input nativeInput) (any, error) {
 		return engine.subscriptionPrefetch(ctx, input)
 	case "subscriptionHttp":
 		return engine.subscriptionHTTP(ctx, input.SubscriptionHTTP)
+	case "subscriptionHongguo":
+		return engine.hongguoGuest.read(ctx, input.Command, input.Subscription)
 	case "lan":
 		return engine.nativeLAN(ctx, input.Command, input.LAN)
 	case "updateSystemProxy":

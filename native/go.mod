@@ -2,8 +2,11 @@ module duanjuapp/native
 
 go 1.25.0
 
+replace github.com/beilunyang/openhongguo => github.com/Sxuan-Coder/openhongguo v0.3.1-0.20261206174145-b6504425279a
+
 require (
 	github.com/andybalholm/cascadia v1.3.3
+	github.com/beilunyang/openhongguo v0.3.1-0.20261206174145-b6504425279a
 	github.com/dop251/goja v0.0.0-20261002135814-104bc28c3abd
 	github.com/bogdanfinn/fhttp v0.6.9
 	github.com/bogdanfinn/tls-client v1.16.0

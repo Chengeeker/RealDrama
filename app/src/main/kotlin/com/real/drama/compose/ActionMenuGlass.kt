@@ -1,5 +1,7 @@
 package com.real.drama.compose
 
+import dev.chengeeker.glass.currentGlass
+import dev.chengeeker.glass.customOptics
 import android.os.Build
 import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.*
@@ -65,19 +67,21 @@ internal fun actionMenuGlass(shape: Shape): Modifier? {
     val source = remember(snapshot, colors.background) {
         PostMenuSource(snapshot.layer, colors.background, snapshot.screenOrigin)
     }
+    val custom = currentGlass()
     val tint = (if (colors.surface.luminance() < .5f) Color.Black else Color.White)
-        .copy(alpha = if (translucent) .56f else .76f)
-    val radius = if (translucent) 6.dp else 2.dp
+        .copy(alpha = if (custom != null || translucent) .56f else .76f)
+    val radius = custom?.blur?.dp ?: if (translucent) 6.dp else 2.dp
     if (Build.VERSION.SDK_INT < 33) return Modifier.clip(shape).composed {
         legacyPostMenu(source, tint, radius)
     }
     return Modifier.drawBackdrop(
         backdrop = source, shape = { shape },
         effects = {
+            if (custom != null) return@drawBackdrop customOptics(custom)
             blur(radius.toPx())
             lens(24.dp.toPx(), 24.dp.toPx())
         },
-        highlight = { Highlight.Default.copy(alpha = .35f) },
+        highlight = if (custom != null) null else ({ Highlight.Default.copy(alpha = .35f) }),
         shadow = null,
         onDrawSurface = { drawRect(tint) },
     )
@@ -91,6 +95,11 @@ private fun legacyPostMenu(source: PostMenuSource, tint: Color, radius: Dp): Mod
     val location = Modifier.onGloballyPositioned {
         coordinates = it
         position = source.offset(it)
+    }
+    if (radius == 0.dp) return location.drawWithContent {
+        with(source) { paint(coordinates) }
+        drawRect(tint)
+        drawContent()
     }
     if (Build.VERSION.SDK_INT >= 31) return location.drawWithContent {
         if (position.isSpecified) {

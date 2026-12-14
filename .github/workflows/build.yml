@@ -56,11 +56,11 @@ jobs:
                   print(failure.get("message", "")[:360])
           PY
       - name: Stage unsigned ARM64 build
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/codex/preview-lucent-headers' || github.ref == 'refs/heads/codex/preview-lucent-menus')
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/preview-lucent-headers' || github.ref == 'refs/heads/codex/preview-lucent-menus')
         working-directory: app/build/outputs/apk/release
         run: sha256sum app-release-unsigned.apk > SHA256SUMS
       - uses: actions/upload-artifact@v7
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/codex/preview-lucent-headers' || github.ref == 'refs/heads/codex/preview-lucent-menus')
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/codex/preview-lucent-headers' || github.ref == 'refs/heads/codex/preview-lucent-menus')
         with:
           name: RealDrama-arm64-unsigned
           path: |

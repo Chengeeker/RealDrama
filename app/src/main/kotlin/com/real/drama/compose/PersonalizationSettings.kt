@@ -54,10 +54,10 @@ fun PersonalizationSettings() {
             val enabled = repo.store.bool("liquidActionMenus", true)
             SwitchRow("使用液态玻璃效果", enabled) { action { repo.store.set("liquidActionMenus", it) } }
             if (enabled) {
-                val option = if (repo.store.bool("clearActionMenus")) "clear" else "classic"
-                SettingsDropdown(option, listOf("classic" to "经典玻璃", "clear" to "通透磨砂"), label = "液态玻璃样式") {
-                    action { repo.store.set("clearActionMenus", it == "clear") }
-                }
+                NavigationGlassChoice(
+                    translucent = !repo.store.bool("clearActionMenus"),
+                    hapticsEnabled = repo.store.bool("hapticFeedback", true, true),
+                ) { classic -> action { repo.store.set("clearActionMenus", !classic) } }
             }
         }
         Spacer(Modifier.height(16.dp))

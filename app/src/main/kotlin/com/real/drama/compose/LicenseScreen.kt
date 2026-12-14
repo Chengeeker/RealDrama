@@ -23,6 +23,7 @@ fun LicenseScreen(back: () -> Unit) {
         try { licenses = withContext(Dispatchers.IO) {
             val result = sortedMapOf<String, MutableList<String>>(String.CASE_INSENSITIVE_ORDER)
             JSONArray(context.assets.open("licenses.json").bufferedReader().use { it.readText() }).objects().forEach { row -> row.array("packages").strings().forEach { name -> result.getOrPut(name) { mutableListOf() }.add(row.getString("text")) } }
+            result["openhongguo"] = mutableListOf(context.assets.open("openhongguo_LICENSE.txt").bufferedReader().use { it.readText() })
             result.mapValues { it.value.distinct() }
         } } catch (cancel: kotlinx.coroutines.CancellationException) { throw cancel } catch (_: Exception) { error = "许可资料读取失败" }
     }

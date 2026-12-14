@@ -7,7 +7,9 @@ An Android video app built with Jetpack Compose, a Go core, and libmpv.
 - Themes, dynamic colors, and font controls.
 - Independently updatable content subscriptions.
 
-Version 2.3.30 (4293) · Android 8.0+ · ARM64 · Android TV support
+Version 2.3.31 (4294) · Android 8.0+ · ARM64 · Android TV support
+
+Hongguo subscription 0.1.11 supports guest playback through [openhongguo](https://github.com/Sxuan-Coder/openhongguo/tree/b6504425279a0a22714649d38e53825459f78063) (Apache-2.0). Episode availability depends on the provider.
 
 Phone users can choose a glass style for content actions and sorting menus.
 

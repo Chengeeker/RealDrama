@@ -23,6 +23,7 @@ import (
 )
 
 type subscriptionPackage struct {
+	HongguoGuest       bool     `json:"hongguoGuest"`
 	ID                 string   `json:"id"`
 	API                int      `json:"api"`
 	Program            string   `json:"program"`
@@ -403,6 +404,20 @@ func (engine *nativeEngine) subscriptionDownload(ctx context.Context, job native
 		chapter, _ = json.Marshal(job.Chapter)
 	}
 	payload, _ := json.Marshal(map[string]any{"drama": job.Drama, "chapter": json.RawMessage(chapter), "index": job.Index, "quality": job.Quality, "source": job.Drama.Source})
+	if job.Drama.Source == sourceHongguo && packageValue.HongguoGuest {
+		result, err := engine.hongguoGuest.read(ctx, "resolve", payload)
+		if err != nil {
+			return providerMedia{}, err
+		}
+		if plan, ok := result.(subscriptionMedia); ok {
+			raw, err := json.Marshal(plan)
+			if err != nil {
+				return providerMedia{}, err
+			}
+			media, _, err := subscriptionProvider(ctx, raw)
+			return media, err
+		}
+	}
 	id := "download:" + job.ID + ":" + time.Now().Format("150405.000000000")
 	defer func() {
 		request, _ := json.Marshal(map[string]any{"command": "cancel", "id": id})

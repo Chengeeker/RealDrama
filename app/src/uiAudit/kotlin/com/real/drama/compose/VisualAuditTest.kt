@@ -36,6 +36,7 @@ import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.click
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.test.printToString
 import androidx.compose.runtime.remember
@@ -518,6 +519,39 @@ class VisualAuditTest {
         compose.onNodeWithContentDescription("更新剧库").performClick()
         compose.waitUntil(10000) { AuditNativeBridge.catalogRequests.get() == 1 }
         compose.waitUntil(10000) { compose.onAllNodes(androidx.compose.ui.test.hasText("保留这一页")).fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test fun discoverPullReplacesCachedGridWithEmptyResultOnce() {
+        val repo = (RuntimeEnvironment.getApplication() as DramaApplication).repository
+        runBlocking {
+            repo.store.open()
+            repo.subscriptions.installed.value = listOf(SourcePackage(
+                obj("id" to "hongguo", "name" to "合成剧库", "version" to "1", "program" to "function* main(){}"),
+                "local:audit", "audit", ByteArray(0),
+            ))
+            repo.saveCatalog("hongguo", "", Catalog(
+                listOf(Drama(obj("id" to "hongguo:cached", "source" to "hongguo", "title" to "下拉前的剧集"))), false, 1,
+            ))
+        }
+        AuditNativeBridge.catalogRequests.set(0)
+        AuditNativeBridge.emptyCatalog = true
+        try {
+            compose.setContent {
+                CompositionLocalProvider(LocalRepository provides repo, LocalNavigate provides {}) {
+                    DramaTheme(repo.store) { DiscoverScreen(compact = true, onSelectionChanged = {}) }
+                }
+            }
+            compose.waitUntil(10000) { compose.onAllNodesWithText("下拉前的剧集").fetchSemanticsNodes().isNotEmpty() }
+            org.junit.Assert.assertEquals(0, AuditNativeBridge.catalogRequests.get())
+            compose.onRoot().performTouchInput {
+                swipeDown(startY = height * .32f, endY = height * .85f, durationMillis = 320)
+            }
+            compose.waitUntil(10000) { compose.onAllNodesWithText("暂无内容").fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithText("暂无内容").assertIsDisplayed()
+            org.junit.Assert.assertEquals(1, AuditNativeBridge.catalogRequests.get())
+        } finally {
+            AuditNativeBridge.emptyCatalog = false
+        }
     }
 
     @Test fun playbackSliderThumbIsCenteredOnTrack() {
@@ -1541,6 +1575,7 @@ class AuditNativeBridge {
         val catalogRequests = java.util.concurrent.atomic.AtomicInteger()
         var populated = false
         var longCatalog = false
+        @Volatile var emptyCatalog = false
         val feedWarmups = java.util.concurrent.atomic.AtomicInteger()
         @Volatile var onFeedWarmup: () -> Unit = {}
         @Volatile var onFeedDetail: (String) -> Unit = {}
@@ -1571,7 +1606,7 @@ class AuditNativeBridge {
                 "rankings" -> fixture.getJSONObject("rankings")
                 "comments" -> obj("items" to fixture.getJSONArray("comments"), "cursor" to "done", "total" to 2, "hasMore" to false)
                 "catalog", "search" -> {
-                    val items = commentVideo?.let { org.json.JSONArray().put(it) }
+                    val items = if (emptyCatalog) org.json.JSONArray() else commentVideo?.let { org.json.JSONArray().put(it) }
                         ?: if (longCatalog) org.json.JSONArray(auditScrollDramas()) else fixture.getJSONArray("dramas")
                     obj("items" to items, "page" to 1, "hasMore" to false)
                 }

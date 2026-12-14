@@ -10,9 +10,7 @@ import androidx.compose.foundation.lazy.grid.*
 import androidx.compose.foundation.pager.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
-import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import dev.chengeeker.refresh.ReadingRefresh
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -168,7 +166,7 @@ fun DiscoverScreen(compact: Boolean, onSelectionChanged: (Boolean) -> Unit, body
                 }
                 ensureActive()
                 if (token == generation) { sourcePages.clear(); sourcePages.putAll(fetchedPages); rows = interleaveDramas(fetchedPages.values.map { it.items }); page = next; more = fetchedPages.values.any { it.more }; error = failures.takeIf { it.isNotEmpty() }?.joinToString("\n") }
-            } catch (cancel: CancellationException) { throw cancel } catch (failure: Exception) { if (token == generation) { error = failure.message; more = false } }
+            } catch (cancel: CancellationException) { throw cancel } catch (failure: Exception) { if (token == generation) { error = failure.message ?: "更新剧库失败"; more = false } }
             finally { if (token == generation) { loading = false; refreshing = false } }
         }
     }
@@ -238,7 +236,16 @@ fun DiscoverScreen(compact: Boolean, onSelectionChanged: (Boolean) -> Unit, body
     val body: @Composable (Dp) -> Unit = { headerInset -> Column(Modifier.fillMaxSize()) {
         if (category == "app:recommendations") Text("公开推荐 · 已加载 ${rows.size} 部", Modifier.padding(start = 16.dp, bottom = 12.dp), style = MaterialTheme.typography.bodySmall)
         if (error != null) Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.CenterVertically) { Text(error!!, Modifier.weight(1f), color = MaterialTheme.colorScheme.error); TextButton(hapticClick { load(page) }) { Text("重试") } }
-        Box(Modifier.weight(1f)) {
+        val active = LocalScreenActive.current
+        ReadingRefresh(
+            isRefreshing = refreshing,
+            onRefresh = hapticClick { if (!loading) { displayOffset = 0; load(1, true) } },
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            topInset = headerInset,
+            failed = error != null,
+            enabled = active && !search && !loading && rows.isNotEmpty(),
+            resetKey = listOf(source?.id, category, format, submitted, catalogView.optBoolean("allSources"), active, search),
+        ) {
             if (rows.isEmpty()) {
                 if (loading) Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -253,19 +260,7 @@ fun DiscoverScreen(compact: Boolean, onSelectionChanged: (Boolean) -> Unit, body
                 val ordered = if (category == "app:recommendations") visible else sortCatalog(visible, catalogView)
                 val offset = if (ordered.isEmpty()) 0 else displayOffset % ordered.size
                 val display = ordered.drop(offset) + ordered.take(offset)
-                val refreshState = rememberPullToRefreshState()
-                PullToRefreshBox(
-                    isRefreshing = refreshing,
-                    onRefresh = { if (!loading) { displayOffset = 0; load(1, true) } },
-                    state = refreshState,
-                    indicator = {
-                        PullToRefreshDefaults.Indicator(refreshState, isRefreshing = refreshing,
-                            modifier = Modifier.align(Alignment.TopCenter).offset(y = headerInset),
-                            containerColor = MaterialTheme.colorScheme.surface, color = MaterialTheme.colorScheme.primary)
-                    },
-                ) {
-                    DramaGrid(display, more = more && error == null, loading = loading, onMore = { load(page + 1) }, onOpen = { drama -> if (selection) { if (drama.id in selected) selected = selected - drama.id else if (selected.size < 50) selected = selected + drama.id } else nav(Route("playback", drama)) }, onAction = { drama -> chosen = drama }, badge = { drama -> repo.store.json("followStates").optJSONObject(drama.id)?.let { followLabels[it.text("status")].orEmpty() + followUpdateLabel(it).takeIf(String::isNotEmpty)?.let { label -> " · $label" }.orEmpty() }.orEmpty() }, endLabel = "已经看到这里的全部剧集", selected = if (selection) selected else null, topPadding = 16, headerInset = headerInset)
-                }
+                DramaGrid(display, more = more && error == null, loading = loading, onMore = { load(page + 1) }, onOpen = { drama -> if (selection) { if (drama.id in selected) selected = selected - drama.id else if (selected.size < 50) selected = selected + drama.id } else nav(Route("playback", drama)) }, onAction = { drama -> chosen = drama }, badge = { drama -> repo.store.json("followStates").optJSONObject(drama.id)?.let { followLabels[it.text("status")].orEmpty() + followUpdateLabel(it).takeIf(String::isNotEmpty)?.let { label -> " · $label" }.orEmpty() }.orEmpty() }, endLabel = "已经看到这里的全部剧集", selected = if (selection) selected else null, topPadding = 16, headerInset = headerInset)
             }
         }
     } }

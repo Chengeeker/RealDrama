@@ -106,10 +106,10 @@ fun NavigationGlassChoice(
                     val limit = if (presets.isEmpty()) 360.dp else
                         (configuration.screenHeightDp.dp - 240.dp).coerceIn(240.dp, 540.dp)
                     Column(Modifier.heightIn(max = limit).verticalScroll(rememberScrollState()).selectableGroup()) {
-                        GlassChoiceRow("false", "通透磨砂", "底色更厚实，可读性更高", !custom && !translucent) {
+                        GlassChoiceRow("false", "通透磨砂", "底色较淡，背景更柔和", !custom && !translucent) {
                             feedback(); model.disableGlassPreset { onSelect(false); open = false }
                         }
-                        GlassChoiceRow("true", "经典玻璃", "更多背景透出，对比度更低", !custom && translucent) {
+                        GlassChoiceRow("true", "经典玻璃", "底色更厚实，背景轮廓更清晰", !custom && translucent) {
                             feedback(); model.disableGlassPreset { onSelect(true); open = false }
                         }
                         val hint = if (presets.isEmpty()) "调整折射、色散、模糊和高光" else "调整参数或管理已存方案"

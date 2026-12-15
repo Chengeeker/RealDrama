@@ -557,16 +557,17 @@ fun PlayerPane(detail: Detail, initialIndex: Int = 0, active: Boolean = true, fe
     }
     val aspectRatio = if (state.width > 0 && state.height > 0) state.width / state.height else 0.0
     LaunchedEffect(feed, active, aspectRatio) { if (feed && active && aspectRatio.isFinite()) onVideoAspectRatio(aspectRatio) }
-    DisposableEffect(full, active, feed) {
+    val allowRotation = allowPlayerRotation()
+    DisposableEffect(full, active, feed, allowRotation) {
         val activity = context as? android.app.Activity
         val original = activity?.requestedOrientation
         onDispose {
             if (!feed && full && active && activity != null && original != null) activity.requestedOrientation = original
         }
     }
-    LaunchedEffect(full, active, orientation, feed) {
+    LaunchedEffect(full, active, orientation, feed, allowRotation) {
         val activity = context as? android.app.Activity
-        if (!feed && full && active && activity != null && orientation != android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED &&
+        if (allowRotation && !feed && full && active && activity != null && orientation != android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED &&
             activity.requestedOrientation != orientation) activity.requestedOrientation = orientation
     }
     ImmersiveBars(full && active && !feed)

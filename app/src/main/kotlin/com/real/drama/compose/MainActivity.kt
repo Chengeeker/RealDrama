@@ -215,7 +215,12 @@ fun RootTabs(active: Boolean) {
     val closeComments = { if (commentsOpen) animateComments(false) }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val compact = !television && maxWidth < 840.dp
-        val rail = !full && (television || maxWidth >= 840.dp)
+        val rail = !full && television
+        val panes = if (!television && !full) currentReadingPanes() else null
+        val sideComments = commentsVisible && panes != null
+        val listWidth = if (sideComments) {
+            maxWidth - (maxWidth - requireNotNull(panes).listWidth) * commentProgress.floatValue
+        } else maxWidth
         val sheetHeight = maxHeight * if (maxHeight < 480.dp) .62f else .65f
         val statusTop = if (full) 0.dp else WindowInsets.statusBarsIgnoringVisibility.asPaddingValues().calculateTopPadding()
         val commentsVideoHeight = (maxHeight - sheetHeight - statusTop).coerceAtLeast(1.dp)
@@ -235,15 +240,12 @@ fun RootTabs(active: Boolean) {
                 }
             }
         }
-        Row(Modifier.fillMaxSize().then(if (commentsVisible) Modifier.semantics { hideFromAccessibility() } else Modifier)) {
+        Row(Modifier.width(listWidth).fillMaxHeight().clipToBounds().then(if (commentsVisible && !sideComments) Modifier.semantics { hideFromAccessibility() } else Modifier)) {
             if (rail && television) {
                 Column(Modifier.width(164.dp).fillMaxHeight().padding(start = 8.dp, top = 24.dp, end = 8.dp, bottom = 12.dp)) {
                     labels.forEachIndexed { i, name -> TelevisionNavigationButton(name, listOf("play_arrow_rounded", "explore_rounded", "bookmark_rounded", "settings_rounded")[i], tab == i, i == 0) { selectTab(i) } }
                 }
                 VerticalDivider()
-            } else if (rail) NavigationRail {
-                Spacer(Modifier.height(24.dp))
-                labels.forEachIndexed { i, name -> NavigationRailItem(selected = tab == i, onClick = hapticClick { selectTab(i) }, icon = { Glyph(if (tab == i) listOf("play_arrow_rounded", "explore", "bookmark_rounded", "settings_rounded")[i] else listOf("play_arrow_rounded", "explore_outlined", "bookmark_border_rounded", "settings_outlined")[i], name) }, label = { Text(name) }) }
             }
             Column(Modifier.weight(1f).fillMaxHeight()) {
                 Box(Modifier.weight(1f).fillMaxWidth().clipToBounds().then(when {
@@ -260,7 +262,8 @@ fun RootTabs(active: Boolean) {
                     if (feedMounted) Box(Modifier.fillMaxSize().zIndex(if (tab == 0) 1f else 0f)
                         .retainedVisible(feedVisible).then(feedSlide)) {
                         FeedScreen(active && tab == 0, full, clean, onClean = { clean = it }, onBoost = { boost = it },
-                            commentsProgress = commentProgress.takeIf { commentsVisible }, commentsVideoHeight = commentsVideoHeight,
+                            commentsProgress = commentProgress.takeIf { commentsVisible && !sideComments }, commentsVideoHeight = commentsVideoHeight,
+                            sideCommentId = commentDrama?.id?.takeIf { sideComments }, onChangeVideo = closeComments,
                             onComments = { drama ->
                                 if (commentDrama == null) {
                                     commentDrama = drama
@@ -299,10 +302,10 @@ fun RootTabs(active: Boolean) {
                 }
                 if (!full && !rail && !(tab == 1 && selecting)) {
                     val colors = MaterialTheme.colorScheme
-                    val hidden = tab == 0 && (clean || boost || commentsVisible)
+                    val hidden = tab == 0 && (clean || boost || (commentsVisible && !sideComments))
                     val insets = if (tab == 0) WindowInsets.navigationBarsIgnoringVisibility else WindowInsets.navigationBars
                     val indicator = animateFloatAsState(tab.toFloat(), tween(240, easing = flutterEaseOutCubic), label = "tab selection")
-                    Row(Modifier.fillMaxWidth().background(if (hidden) Color.Black else colors.surfaceContainerLow)
+                    Row(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 560.dp).fillMaxWidth().background(if (hidden) Color.Black else colors.surfaceContainerLow)
                         .windowInsetsPadding(insets.union(WindowInsets(bottom = 4.dp))).height(48.dp)
                         .drawBehind {
                             if (!hidden) {
@@ -328,7 +331,16 @@ fun RootTabs(active: Boolean) {
             }
         }
         BackHandler(enabled = commentsVisible, onBack = closeComments)
-        if (commentsVisible) {
+        if (sideComments) {
+            val width = maxWidth - requireNotNull(panes).detailStart
+            FeedCommentsPanel(requireNotNull(commentDrama),
+                modifier = Modifier.align(Alignment.CenterEnd).width(width).fillMaxHeight()
+                    .statusBarsPadding().graphicsLayer {
+                        translationX = layoutSign * size.width * (1f - commentProgress.floatValue)
+                    },
+                back = closeComments,
+            )
+        } else if (commentsVisible) {
             Box(Modifier.matchParentSize().pointerInput(Unit) { detectTapGestures { closeComments() } })
             val density = LocalDensity.current
             val sheetHeightPx = with(density) { sheetHeight.toPx().coerceAtLeast(1f) }

@@ -444,7 +444,8 @@ internal fun feedOrientationRequest(full: Boolean, aspectRatio: Double, returnOr
 
 @Composable
 fun FeedScreen(active: Boolean, full: Boolean, clean: Boolean, onClean: (Boolean) -> Unit, onBoost: (Boolean) -> Unit = {},
-    commentsProgress: State<Float>? = null, commentsVideoHeight: Dp = 0.dp, onComments: (Drama) -> Unit = {}, onFullScreen: (Boolean) -> Unit,
+    commentsProgress: State<Float>? = null, commentsVideoHeight: Dp = 0.dp, onComments: (Drama) -> Unit = {},
+    sideCommentId: String? = null, onChangeVideo: () -> Unit = {}, onFullScreen: (Boolean) -> Unit,
 ) {
     val repo = LocalRepository.current; val nav = LocalNavigate.current; val packages by repo.subscriptions.installed.collectAsState()
     var rows by remember { mutableStateOf(emptyList<Drama>()) }
@@ -617,7 +618,10 @@ fun FeedScreen(active: Boolean, full: Boolean, clean: Boolean, onClean: (Boolean
     val currentDrama = rows.getOrNull(pageIndex)
     val boost = active && boostingDramaId != null && boostingDramaId == currentDrama?.id
     LaunchedEffect(boost) { onBoost(boost) }
-    val manageOrientation = active && !television && returnOrientation != null
+    LaunchedEffect(sideCommentId, currentDrama?.id, full) {
+        if (sideCommentId != null && (currentDrama?.id != sideCommentId || full)) onChangeVideo()
+    }
+    val manageOrientation = active && !television && returnOrientation != null && allowPlayerRotation()
     DisposableEffect(activity, manageOrientation) {
         val previous = activity?.requestedOrientation
         onDispose { if (manageOrientation && previous != null) activity.requestedOrientation = previous }

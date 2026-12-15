@@ -54,7 +54,7 @@ fun DetailScreen(original: Drama, back: () -> Unit, downloadOnOpen: Boolean = fa
         Column(Modifier.fillMaxSize().padding(padding)) {
             BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                 val tv = repo.store.text("displayMode", "auto", true) == "television" || repo.store.text("displayMode", "auto", true) == "auto" && LocalContext.current.packageManager.hasSystemFeature("android.software.leanback")
-                val wide = tv || maxWidth >= 960.dp
+                val wide = tv || (maxWidth >= 840.dp && maxWidth > maxHeight && maxHeight >= 320.dp)
                 val overviewWidth = (maxWidth * .34f).coerceIn(250.dp, 360.dp)
                 val status: @Composable () -> Unit = { when { !allowed -> StatusPanel("当前用户无权访问", "请返回剧库后重新选择。"); loading -> Loading(); else -> StatusPanel(if (error != null) "剧集信息暂时不可用" else "暂时没有可播放的集数", error ?: "可以更新剧集信息后重试。", onRetry = { generation++ }) } }
                 if (wide) Row(Modifier.widthIn(max = 1200.dp).fillMaxSize()) {

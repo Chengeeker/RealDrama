@@ -17,8 +17,8 @@ android {
         applicationId = "com.real.drama"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4296
-        versionName = "2.3.33"
+        versionCode = 4297
+        versionName = "2.4.0"
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild { cmake { arguments += "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON" } }
     }
@@ -51,6 +51,7 @@ dependencies {
     implementation("com.google.crypto.tink:tink-android:1.23.0")
     implementation("com.antonkarpenko:ffmpeg-kit-min-gpl:2.2.2")
     implementation(platform("androidx.compose:compose-bom:2026.03.00"))
+    implementation("androidx.window:window:1.4.0")
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.foundation:foundation")

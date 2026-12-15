@@ -58,8 +58,9 @@ fun LiveScreen(anchor: Drama, back: () -> Unit) {
         val original = activity?.requestedOrientation
         onDispose { if (full && active && original != null) activity.requestedOrientation = original }
     }
-    LaunchedEffect(full, active, state.width > state.height) {
-        if (full && active && activity != null) activity.requestedOrientation = if (state.width > state.height)
+    val allowRotation = allowPlayerRotation()
+    LaunchedEffect(full, active, state.width > state.height, allowRotation) {
+        if (allowRotation && full && active && activity != null) activity.requestedOrientation = if (state.width > state.height)
             android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
     }
     ImmersiveBars(full && active)

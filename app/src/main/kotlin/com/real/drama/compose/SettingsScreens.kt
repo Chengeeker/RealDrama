@@ -37,6 +37,7 @@ fun InputStream.readLimited(limit: Int): ByteArray {
 }
 @Composable
 fun SettingsScreen() {
+    val appInfo = dev.chengeeker.appinfo.rememberAppInfo()
     val repo = LocalRepository.current; val nav = LocalNavigate.current
     val action = rememberAction(); val context = LocalContext.current; var about by remember { mutableStateOf(false) }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> if (uri != null) action {
@@ -55,7 +56,12 @@ fun SettingsScreen() {
             SettingsSection("备份") { SettingRow("备份设置", icon = "backup_outlined", onClick = { nav(Route("backup")) }) }
         }
         SettingsSection("问题排查") { SettingRow("导出日志", icon = "bug_report_outlined", onClick = { export.launch("RealDrama-logs-${System.currentTimeMillis()}.json") }, trailing = { Glyph("file_upload_outlined") }) }
-        SettingsSection("关于") { SettingRow("关于应用", icon = "info_outline_rounded", onClick = { about = true }) }
+        SettingsSection("关于与支持") {
+            SettingRow("检查更新", icon = "update_rounded", onClick = appInfo.check)
+            SettingRow("关于应用", icon = "info_outline_rounded", onClick = { about = true })
+            SettingRow("开放源代码许可", icon = "description", onClick = appInfo.licenses)
+            SettingRow("隐私政策", icon = "lock_outline", onClick = appInfo.privacy)
+        }
     }
     if (about) Dialog({ about = false }, DialogProperties(usePlatformDefaultWidth = false)) {
         FlutterDialogDim()
@@ -80,7 +86,7 @@ fun SettingsScreen() {
                     Modifier.fillMaxWidth().padding(start = 16.dp, top = 8.dp, end = 16.dp, bottom = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
                 ) {
-                    TextButton(hapticClick { about = false; nav(Route("licenses")) }) { Text("查看许可") }
+                    TextButton(hapticClick { about = false; appInfo.licenses() }) { Text("开放源代码许可") }
                     TextButton(hapticClick { about = false }) { Text("关闭") }
                 }
             }

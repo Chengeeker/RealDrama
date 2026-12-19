@@ -1,0 +1,257 @@
+[
+  {
+    "name": "RealDrama 所用的媒体组件",
+    "license": "播放、下载与合并导出",
+    "path": "app_info/media-components.txt"
+  },
+  {
+    "name": "AndroidX · Jetpack Compose · Material 3",
+    "license": "Apache-2.0",
+    "path": "app_info/apache-2.0.txt"
+  },
+  {
+    "name": "Kotlin · kotlinx.coroutines",
+    "license": "Apache-2.0",
+    "path": "app_info/apache-2.0.txt"
+  },
+  {
+    "name": "Tink",
+    "license": "Apache-2.0",
+    "path": "app_info/apache-2.0.txt"
+  },
+  {
+    "name": "FFmpegKit Min-GPL 2.2.2 · 合并导出",
+    "license": "GPL-3.0",
+    "path": "app_info/gpl-3.0.txt"
+  },
+  {
+    "name": "FFmpegKit · 基础许可",
+    "license": "LGPL-3.0",
+    "path": "app_info/lgpl-3.0.txt"
+  },
+  {
+    "name": "FFmpeg 8.1.1 · 合并导出",
+    "license": "GPL-3.0-or-later · 构建许可说明",
+    "path": "app_info/ffmpeg-export.txt"
+  },
+  {
+    "name": "x264 · x265 · Xvid",
+    "license": "GPL v2 许可文本",
+    "path": "app_info/gpl-2.0.txt"
+  },
+  {
+    "name": "vid.stab · 历史版本许可",
+    "license": "GPL-2.0-or-later · 至 v1.1.2",
+    "path": "app_info/vidstab.txt"
+  },
+  {
+    "name": "libmpv Android v1.1.7 · 默认构建脚本",
+    "license": "MIT",
+    "path": "app_info/media-kit-android.txt"
+  },
+  {
+    "name": "media-kit Android Helper",
+    "license": "MIT",
+    "path": "app_info/media-kit-helper.txt"
+  },
+  {
+    "name": "mpv · 播放",
+    "license": "LGPL-2.1-or-later · 上游声明",
+    "path": "app_info/mpv.txt"
+  },
+  {
+    "name": "mpv · 基础许可",
+    "license": "LGPL-2.1",
+    "path": "app_info/lgpl-2.1.txt"
+  },
+  {
+    "name": "FFmpeg 6.0 · 播放",
+    "license": "LGPL-3.0-or-later · 构建许可说明",
+    "path": "app_info/ffmpeg-player.txt"
+  },
+  {
+    "name": "FFmpeg · 播放许可",
+    "license": "LGPL-3.0",
+    "path": "app_info/lgpl-3.0.txt"
+  },
+  {
+    "name": "dav1d 1.2.0",
+    "license": "BSD-2-Clause",
+    "path": "app_info/dav1d.txt"
+  },
+  {
+    "name": "libass 0.17.1",
+    "license": "ISC",
+    "path": "app_info/licass.txt"
+  },
+  {
+    "name": "HarfBuzz 7.2.0",
+    "license": "Old MIT",
+    "path": "app_info/harfbuzz.txt"
+  },
+  {
+    "name": "FreeType 2.13.0",
+    "license": "FreeType License",
+    "path": "app_info/freetype.txt"
+  },
+  {
+    "name": "FriBidi 1.0.12",
+    "license": "LGPL-2.1",
+    "path": "app_info/fribidi.txt"
+  },
+  {
+    "name": "Mbed TLS 3.4.0",
+    "license": "Apache-2.0",
+    "path": "app_info/mbedtls.txt"
+  },
+  {
+    "name": "libxml2 2.10.3",
+    "license": "MIT",
+    "path": "app_info/libxml2.txt"
+  },
+  {
+    "name": "zlib",
+    "license": "Zlib",
+    "path": "app_info/zlib.txt"
+  },
+  {
+    "name": "LLVM libc++",
+    "license": "Apache-2.0 WITH LLVM-exception · 其他声明",
+    "path": "app_info/llvm.txt"
+  },
+  {
+    "name": "Protocol Buffers",
+    "license": "BSD-3-Clause",
+    "path": "app_info/protobuf.txt"
+  },
+  {
+    "name": "Backdrop · AndroidLiquidGlass",
+    "license": "Apache-2.0",
+    "path": "app_info/backdrop.txt"
+  },
+  {
+    "name": "Flutter Secure Storage · 旧数据迁移",
+    "license": "BSD-3-Clause",
+    "path": "secure_storage_LICENSE.txt"
+  },
+  {
+    "name": "dart_simple_live · 站源脚本",
+    "license": "GPL-3.0",
+    "path": "douyin_LICENSE.txt"
+  },
+  {
+    "name": "Go · 标准库",
+    "license": "BSD-3-Clause",
+    "path": "app_info/go.txt"
+  },
+  {
+    "name": "Sxuan-Coder/openhongguo b6504425279a",
+    "license": "Apache-2.0",
+    "path": "openhongguo_LICENSE.txt"
+  },
+  {
+    "name": "andybalholm/brotli v1.2.0",
+    "license": "MIT",
+    "path": "app_info/go-brotli.txt"
+  },
+  {
+    "name": "andybalholm/cascadia v1.3.3",
+    "license": "BSD-2-Clause",
+    "path": "cascadia_LICENSE.txt"
+  },
+  {
+    "name": "bdandy/go-errors v1.2.2",
+    "license": "MIT",
+    "path": "app_info/go-go-errors.txt"
+  },
+  {
+    "name": "bdandy/go-socks4 v1.2.3",
+    "license": "MIT",
+    "path": "app_info/go-go-socks4.txt"
+  },
+  {
+    "name": "bogdanfinn/fhttp v0.6.9",
+    "license": "Go 标准库部分 · BSD-3-Clause",
+    "path": "app_info/go-fhttp.txt"
+  },
+  {
+    "name": "bogdanfinn/quic-go-utls v1.0.10-utls",
+    "license": "MIT",
+    "path": "app_info/go-quic-go-utls.txt"
+  },
+  {
+    "name": "bogdanfinn/tls-client v1.16.0",
+    "license": "BSD-3-Clause",
+    "path": "app_info/go-tls-client.txt"
+  },
+  {
+    "name": "bogdanfinn/utls v1.7.8-barnius",
+    "license": "BSD-3-Clause",
+    "path": "app_info/go-utls.txt"
+  },
+  {
+    "name": "bogdanfinn/websocket v1.5.6-barnius",
+    "license": "BSD-2-Clause",
+    "path": "app_info/go-websocket.txt"
+  },
+  {
+    "name": "cloudflare/circl v1.6.2",
+    "license": "BSD-3-Clause",
+    "path": "app_info/go-circl.txt"
+  },
+  {
+    "name": "dlclark/regexp2/v2 v2.8.1",
+    "license": "MIT",
+    "path": "app_info/go-regexp2.txt"
+  },
+  {
+    "name": "dop251/goja 104bc28c3abd",
+    "license": "MIT",
+    "path": "goja_LICENSE.txt"
+  },
+  {
+    "name": "go-sourcemap/sourcemap v2.1.3+incompatible",
+    "license": "BSD-2-Clause",
+    "path": "app_info/go-sourcemap.txt"
+  },
+  {
+    "name": "google/pprof 798e818bf904",
+    "license": "Apache-2.0",
+    "path": "app_info/go-pprof.txt"
+  },
+  {
+    "name": "klauspost/compress v1.18.2",
+    "license": "BSD · MIT 等",
+    "path": "app_info/go-compress.txt"
+  },
+  {
+    "name": "quic-go/qpack v0.6.0",
+    "license": "MIT",
+    "path": "app_info/go-qpack.txt"
+  },
+  {
+    "name": "tam7t/hpkp 2b70b4024ed5",
+    "license": "MIT",
+    "path": "app_info/go-hpkp.txt"
+  },
+  {
+    "name": "golang.org/x/crypto v0.46.0",
+    "license": "BSD-3-Clause",
+    "path": "app_info/go.txt"
+  },
+  {
+    "name": "golang.org/x/net v0.48.0",
+    "license": "BSD-3-Clause",
+    "path": "app_info/go.txt"
+  },
+  {
+    "name": "golang.org/x/sys v0.39.0",
+    "license": "BSD-3-Clause",
+    "path": "app_info/go.txt"
+  },
+  {
+    "name": "golang.org/x/text v0.32.0",
+    "license": "BSD-3-Clause",
+    "path": "app_info/go.txt"
+  }
+]

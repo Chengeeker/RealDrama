@@ -1,0 +1,25 @@
+播放
+
+播放器使用 media-kit 的 libmpv Android 默认构建 v1.1.7。该构建采用 mpv 的非 GPL 配置，播放器内的 FFmpeg 6.0 采用 LGPL-3.0-or-later。字幕、字体、网络和 AV1 解码等组件的声明分别列出。
+
+https://github.com/media-kit/libmpv-android-video-build/tree/v1.1.7
+https://github.com/mpv-player/mpv/tree/78d43740f52db817d98bcf24fb30a76ab6fa13ff
+
+下载与合并导出
+
+本应用另行集成 com.antonkarpenko:ffmpeg-kit-min-gpl:2.2.2。FFprobe 读取媒体参数和校验结果，FFmpeg 合并已下载的分集。视频参数相容时直接复制视频流，需统一参数时使用 libx264 或 libx265 转码。此构建也启用了 Xvid 和 vid.stab。FFmpeg 的这份构建采用 GPL-3.0-or-later，相关许可随应用提供。
+
+https://github.com/sk3llo/ffmpeg-kit-flutter
+https://ffmpeg.org/
+https://www.videolan.org/developers/x264.html
+https://www.videolan.org/developers/x265.html
+https://www.xvid.com/
+https://github.com/georgmartius/vid.stab
+
+站源脚本
+
+应用内的 douyin_abogus.js 改编自 June6699/dart_simple_live 的 douyin_sign.dart，保留原有声明与 GPL-3.0 许可。
+
+https://github.com/June6699/dart_simple_live
+
+本页说明各组件的来源和使用范围。第三方代码和资源的权利归各自权利人所有。

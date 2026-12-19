@@ -9,6 +9,14 @@ An Android video app built with Jetpack Compose, a Go core, and libmpv.
 
 Version 2.4.1 (4298) · Android 8.0+ · ARM64 · Android TV support
 
+## License
+
+Chengeeker’s original framework code is available under the [MIT License](app/src/main/assets/app_info/mit.txt). The combined application with FFmpegKit Min-GPL and the bundled source adapter script is distributed under [GPLv3](app/src/main/assets/app_info/gpl-3.0.txt). Third-party components retain their own licenses.
+
+See the [scope of each license](LICENSE), [media components](app/src/main/assets/app_info/media-components.txt) and [component index](app/src/main/assets/app_info/notices.json). When redistributing a binary, provide its complete Corresponding Source, including the relevant build scripts and any required sources for bundled components.
+
+## Features and version history
+
 Hongguo subscription 0.1.11 supports guest playback through [openhongguo](https://github.com/Sxuan-Coder/openhongguo/tree/b6504425279a0a22714649d38e53825459f78063) (Apache-2.0). Episode availability depends on the provider.
 
 Phone users can choose a glass style for content actions and sorting menus.

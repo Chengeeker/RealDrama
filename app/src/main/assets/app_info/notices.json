@@ -1,5 +1,20 @@
 [
   {
+    "name": "RealDrama · 适用范围",
+    "license": "框架、组合应用与第三方组件",
+    "path": "app_info/scope.txt"
+  },
+  {
+    "name": "RealDrama · 自有框架代码",
+    "license": "MIT",
+    "path": "app_info/mit.txt"
+  },
+  {
+    "name": "RealDrama · 组合应用",
+    "license": "GPL-3.0-only",
+    "path": "app_info/gpl-3.0.txt"
+  },
+  {
     "name": "RealDrama 所用的媒体组件",
     "license": "播放、下载与合并导出",
     "path": "app_info/media-components.txt"

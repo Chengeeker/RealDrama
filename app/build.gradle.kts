@@ -17,8 +17,8 @@ android {
         applicationId = "com.real.drama"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4298
-        versionName = "2.4.1"
+        versionCode = 4299
+        versionName = "2.4.2"
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild { cmake { arguments += "-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON" } }
     }

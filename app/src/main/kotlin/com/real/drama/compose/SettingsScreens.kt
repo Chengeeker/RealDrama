@@ -58,9 +58,9 @@ fun SettingsScreen() {
         SettingsSection("问题排查") { SettingRow("导出日志", icon = "bug_report_outlined", onClick = { export.launch("RealDrama-logs-${System.currentTimeMillis()}.json") }, trailing = { Glyph("file_upload_outlined") }) }
         SettingsSection("关于与支持") {
             SettingRow("检查更新", icon = "update_rounded", onClick = appInfo.check)
-            SettingRow("关于应用", icon = "info_outline_rounded", onClick = { about = true })
             SettingRow("开放源代码许可", icon = "description", onClick = appInfo.licenses)
             SettingRow("隐私政策", icon = "lock_outline", onClick = appInfo.privacy)
+            SettingRow("关于应用", icon = "info_outline_rounded", onClick = { about = true })
         }
     }
     if (about) Dialog({ about = false }, DialogProperties(usePlatformDefaultWidth = false)) {

@@ -7,7 +7,7 @@ An Android video app built with Jetpack Compose, a Go core, and libmpv.
 - Themes, dynamic colors, and font controls.
 - Independently updatable content subscriptions.
 
-Version 2.4.2 (4299) · Android 8.0+ · ARM64 · Android TV support
+Version 2.4.3 (4300) · Android 8.0+ · ARM64 · Android TV support
 
 ## License
 

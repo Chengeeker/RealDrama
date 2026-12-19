@@ -1403,7 +1403,11 @@ class VisualAuditTest {
             }
             if (name == "about") {
                 compose.onNodeWithText("关于应用").performScrollTo().performClick()
-                compose.onNodeWithText("查看许可").assertExists()
+                compose.onNode(
+                    androidx.compose.ui.test.hasText("开放源代码许可") and
+                        androidx.compose.ui.test.hasAnyAncestor(androidx.compose.ui.test.isDialog()) and
+                        androidx.compose.ui.test.hasClickAction()
+                ).assertExists()
                 val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
                 compose.onNodeWithText("作品收藏、作者关注与观看记录保存在当前设备。作者关注不会修改源站账号。")
                     .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { check(it(layouts)) }

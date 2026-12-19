@@ -37,7 +37,7 @@ fun InputStream.readLimited(limit: Int): ByteArray {
 }
 @Composable
 fun SettingsScreen() {
-    val appInfo = dev.chengeeker.appinfo.rememberAppInfo()
+    val appInfo = dev.chengeeker.appinfo.rememberAppInfo(rememberTouchFeedback())
     val repo = LocalRepository.current; val nav = LocalNavigate.current
     val action = rememberAction(); val context = LocalContext.current; var about by remember { mutableStateOf(false) }
     val export = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri -> if (uri != null) action {

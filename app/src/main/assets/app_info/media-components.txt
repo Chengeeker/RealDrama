@@ -7,9 +7,12 @@ https://github.com/mpv-player/mpv/tree/78d43740f52db817d98bcf24fb30a76ab6fa13ff
 
 下载与合并导出
 
-本应用另行集成 com.antonkarpenko:ffmpeg-kit-min-gpl:2.2.2。FFprobe 读取媒体参数和校验结果，FFmpeg 合并已下载的分集。视频参数相容时直接复制视频流，需统一参数时使用 libx264 或 libx265 转码。此构建也启用了 Xvid 和 vid.stab。FFmpeg 的这份构建采用 GPL-3.0-or-later，相关许可随应用提供。
+本应用另行集成 com.antonkarpenko:ffmpeg-kit-min-gpl:2.2.2。导出组件中的 FFmpeg 版本为 n8.1.2。FFprobe 读取媒体参数和校验结果，FFmpeg 合并已下载的分集。视频参数相容时直接复制视频流，需统一参数时使用 libx264 或 libx265 转码。此构建也启用了 Xvid 和 vid.stab。FFmpeg 的这份构建采用 GPL-3.0-or-later，相关许可随应用提供。
 
-https://github.com/sk3llo/ffmpeg-kit-flutter
+https://repo.maven.apache.org/maven2/com/antonkarpenko/ffmpeg-kit-min-gpl/2.2.2/ffmpeg-kit-min-gpl-2.2.2-sources.jar
+https://github.com/sk3llo/ffmpeg-kit/tree/android-apple-8.1.2
+https://github.com/sk3llo/ffmpeg-kit/blob/android-apple-8.1.2/scripts/source.sh
+https://github.com/arthenica/FFmpeg/tree/n8.1.2
 https://ffmpeg.org/
 https://www.videolan.org/developers/x264.html
 https://www.videolan.org/developers/x265.html

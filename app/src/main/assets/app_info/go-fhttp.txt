@@ -1,6 +1,10 @@
-此版本基于 Go net/http。下列许可适用于保留 Go 原作者版权声明的代码。版本归档未附单独的项目级 LICENSE。
+fhttp v0.6.9
+
+该版本的 Go 源文件按文件头标示的 Go BSD 许可使用。h2_bundle.go 由该项目的 http2 源码生成，socks_bundle.go 来自 golang.org/x/net/internal/socks。以下保留 Go 版权和许可。此归档未附单独的仓库级 LICENSE。
 
 https://github.com/bogdanfinn/fhttp/tree/v0.6.9
+https://github.com/golang/net/tree/v0.48.0/internal/socks
+https://github.com/golang/net/blob/v0.48.0/LICENSE
 
 Copyright 2009 The Go Authors.
 

@@ -1,18 +1,18 @@
 [
   {
     "name": "RealDrama · 适用范围",
-    "license": "框架、组合应用与第三方组件",
+    "license": "项目许可与独立组件",
     "path": "app_info/scope.txt"
   },
   {
-    "name": "RealDrama · 自有框架代码",
-    "license": "MIT",
-    "path": "app_info/mit.txt"
-  },
-  {
-    "name": "RealDrama · 组合应用",
+    "name": "RealDrama · 框架与应用",
     "license": "GPL-3.0-only",
     "path": "app_info/gpl-3.0.txt"
+  },
+  {
+    "name": "Review · 移植的导航样式代码",
+    "license": "MIT",
+    "path": "app_info/mit.txt"
   },
   {
     "name": "RealDrama 所用的媒体组件",
@@ -45,7 +45,7 @@
     "path": "app_info/lgpl-3.0.txt"
   },
   {
-    "name": "FFmpeg 8.1.1 · 合并导出",
+    "name": "FFmpeg 8.1.2 · 合并导出",
     "license": "GPL-3.0-or-later · 构建许可说明",
     "path": "app_info/ffmpeg-export.txt"
   },
@@ -186,7 +186,7 @@
   },
   {
     "name": "bogdanfinn/fhttp v0.6.9",
-    "license": "Go 标准库部分 · BSD-3-Clause",
+    "license": "Go 源文件与生成代码 · BSD-3-Clause",
     "path": "app_info/go-fhttp.txt"
   },
   {

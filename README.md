@@ -7,13 +7,27 @@ An Android video app built with Jetpack Compose, a Go core, and libmpv.
 - Themes, dynamic colors, and font controls.
 - Independently updatable content subscriptions.
 
-Version 2.4.3 (4300) · Android 8.0+ · ARM64 · Android TV support
+Version 2.4.4 (4301) · Android 8.0+ · ARM64 · Android TV support
 
 ## License
 
-Chengeeker’s original framework code is available under the [MIT License](app/src/main/assets/app_info/mit.txt). The combined application with FFmpegKit Min-GPL and the bundled source adapter script is distributed under [GPLv3](app/src/main/assets/app_info/gpl-3.0.txt). Third-party components retain their own licenses.
+Starting with 2.4.4, RealDrama, including its original framework code, is licensed under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only). Copies previously obtained under MIT keep those terms. Third-party code, scripts, and assets retain their own notices. External subscriptions and media remain under their respective owners' terms.
 
-See the [scope of each license](LICENSE), [media components](app/src/main/assets/app_info/media-components.txt) and [component index](app/src/main/assets/app_info/notices.json). When redistributing a binary, provide its complete Corresponding Source, including the relevant build scripts and any required sources for bundled components.
+See the [license scope](app/src/main/assets/app_info/scope.txt), [component list](app/src/main/assets/app_info/notices.json) and [media libraries](app/src/main/assets/app_info/media-components.txt). These notices are also available in Settings. When distributing a binary, provide the complete Corresponding Source and build scripts for that version under GPLv3.
+
+## Source and build
+
+Select the tag matching the APK, such as [v2.4.4](https://github.com/Chengeeker/RealDrama/tree/v2.4.4). GitHub provides the tagged project source under **Assets** on that release. The [Android workflow](.github/workflows/build.yml) lists the build environment and tests. Use JDK 21, Go as pinned in [go.mod](native/go.mod), Python 3, Android SDK 36, build tools 36.0.0, NDK 28.2.13676358 and CMake 3.22.1. Set ANDROID_HOME and run from the repository root to build an unsigned ARM64 APK.
+
+```sh
+(cd native && go mod download && go mod verify)
+python3 tools/prepare_native.py
+bash ./gradlew :app:assembleRelease
+```
+
+- [Go dependencies](native/go.sum) are pinned by checksum. The [native preparation script](tools/prepare_native.py) builds the Go bridge and verifies the libmpv archive. The [libmpv Android v1.1.7 build tree](https://github.com/media-kit/libmpv-android-video-build/tree/v1.1.7/buildscripts) contains the player build scripts and patches.
+- Export uses FFmpegKit Min-GPL 2.2.2. Download the [Android wrapper sources](https://repo.maven.apache.org/maven2/com/antonkarpenko/ffmpeg-kit-min-gpl/2.2.2/ffmpeg-kit-min-gpl-2.2.2-sources.jar), [native source and Android build scripts](https://github.com/sk3llo/ffmpeg-kit/tree/android-apple-8.1.2), [dependency revisions](https://github.com/sk3llo/ffmpeg-kit/blob/android-apple-8.1.2/scripts/source.sh) and [FFmpeg n8.1.2](https://github.com/arthenica/FFmpeg/tree/n8.1.2). The export build enables GPL, version 3, x264, x265, Xvid and vid.stab.
+- [fhttp v0.6.9](https://github.com/bogdanfinn/fhttp/tree/v0.6.9) includes Go BSD notices in source files. See the [file-level notices and generated sources](app/src/main/assets/app_info/go-fhttp.txt).
 
 ## Features and version history
 

@@ -149,13 +149,15 @@ fun SettingsPage(page: String, back: () -> Unit) {
             }
             "downloadPreferences" -> {
                 val p = repo.store.json("downloadPreferences")
-                Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.settingsCardColor()) { Column {
-                    SettingRow("默认画质")
-                    Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
-                        SettingsDropdown(p.optInt("quality").toString(), listOf("0" to "自动 · 优先高清", "1080" to "1080P", "720" to "720P", "480" to "480P"), enabled = repo.store.canDownload, label = "下载画质", formField = true) { action { repo.store.set("downloadPreferences", p.copy().put("quality", it.toInt())) } }
+                SegmentedSettingsSurface(color = MaterialTheme.colorScheme.settingsCardColor(), outerRadius = 24.dp) {
+                    Column(Modifier.fillMaxWidth()) {
+                        SettingRow("默认画质")
+                        Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
+                            SettingsDropdown(p.optInt("quality").toString(), listOf("0" to "自动 · 优先高清", "1080" to "1080P", "720" to "720P", "480" to "480P"), enabled = repo.store.canDownload, label = "下载画质", formField = true) { action { repo.store.set("downloadPreferences", p.copy().put("quality", it.toInt())) } }
+                        }
                     }
                     SwitchRow("默认包含 VIP 集", p.optBoolean("includeVip"), enabled = repo.store.canDownload) { action { repo.store.set("downloadPreferences", p.copy().put("includeVip", it)) } }
-                } }
+                }
                 Text("偏好保存在当前用户中，应用于下载选集、批量下载和更新本剧。", Modifier.padding(16.dp))
             }
         }

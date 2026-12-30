@@ -222,11 +222,15 @@ fun SettingsColumn(padding: PaddingValues = PaddingValues(), embedded: Boolean =
     }
 }
 @Composable
-fun SettingsSection(title: String, fill: Boolean = true, center: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
+fun SettingsSection(title: String, fill: Boolean = true, center: Boolean = false, content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(bottom = 32.dp)) {
         Text(title, Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.labelLarge.copy(fontWeight = appTextWeight(FontWeight.SemiBold)), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(12.dp))
-        Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.settingsCardColor()) { Column(if (fill) Modifier.fillMaxWidth() else Modifier, horizontalAlignment = if (center) Alignment.CenterHorizontally else Alignment.Start, content = content) }
+        if (fill && !center) {
+            SegmentedSettingsSurface(color = MaterialTheme.colorScheme.settingsCardColor(), outerRadius = 24.dp, content = content)
+        } else {
+            Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.settingsCardColor()) { Column(if (fill) Modifier.fillMaxWidth() else Modifier, horizontalAlignment = if (center) Alignment.CenterHorizontally else Alignment.Start) { content() } }
+        }
     }
 }
 @Composable
